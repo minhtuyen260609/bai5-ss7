@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>L&#7895;i upload</title>
+</head>
+<body>
+<h1>L&#7895;i h&#7879; th&#7889;ng</h1>
+<p id="errorMessage" style="color: red;">File qu&#225; l&#7899;n</p>
+<a href="combo.html">Quay l&#7841;i form</a>
+
+<script>
+    (function () {
+        var params = new URLSearchParams(window.location.search);
+        var message = params.get("message");
+        if (message) {
+            document.getElementById("errorMessage").textContent = message;
+        }
+    })();
+</script>
+</body>
+</html>

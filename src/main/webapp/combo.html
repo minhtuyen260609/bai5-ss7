@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Si&#234;u Combo</title>
+</head>
+<body>
+<h1>T&#7841;o Si&#234;u Combo</h1>
+
+<p id="errorBox" style="color: red; display: none;"></p>
+
+<form action="combo" method="post" enctype="multipart/form-data">
+    <div>
+        <label for="comboName">T&#234;n combo:</label>
+        <input id="comboName" type="text" name="comboName" placeholder="Nh&#7853;p t&#234;n combo">
+    </div>
+
+    <p>Ch&#7885;n m&#243;n &#259;n:</p>
+    <label>
+        <input type="checkbox" name="itemList" value="G&#224; r&#225;n">
+        G&#224; r&#225;n
+    </label>
+    <br>
+    <label>
+        <input type="checkbox" name="itemList" value="Burger">
+        Burger
+    </label>
+    <br>
+    <label>
+        <input type="checkbox" name="itemList" value="Khoai t&#226;y chi&#234;n">
+        Khoai t&#226;y chi&#234;n
+    </label>
+    <br>
+    <label>
+        <input type="checkbox" name="itemList" value="Pepsi">
+        Pepsi
+    </label>
+
+    <p>Banner (t&#7889;i &#273;a 10MB):</p>
+    <input type="file" name="banner" accept="image/*">
+
+    <div style="margin-top: 16px;">
+        <button type="submit">L&#432;u combo</button>
+    </div>
+</form>
+
+<script>
+    (function () {
+        var params = new URLSearchParams(window.location.search);
+        var error = params.get("error");
+        if (error === "min-items") {
+            var errorBox = document.getElementById("errorBox");
+            errorBox.textContent = "Combo ph\u1ea3i c\u00f3 \u00edt nh\u1ea5t 2 m\u00f3n.";
+            errorBox.style.display = "block";
+        }
+    })();
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>K&#7871;t qu&#7843; Si&#234;u Combo</title>
+</head>
+<body>
+<h1>L&#432;u combo th&#224;nh c&#244;ng</h1>
+<p>T&#234;n combo: <span id="comboName">(chua nhap)</span></p>
+<p>S&#7889; m&#243;n &#273;&#227; ch&#7885;n: <span id="itemCount">0</span></p>
+<p>Banner: <span id="bannerFileName">Khong co file</span></p>
+<p>T&#7893;ng s&#7889; combo trong danh s&#225;ch t&#297;nh: <span id="comboCount">0</span></p>
+<p>JSON in ra console:</p>
+<pre id="comboJson"></pre>
+<a href="combo.html">T&#7841;o combo kh&#225;c</a>
+
+<script>
+    (function () {
+        var params = new URLSearchParams(window.location.search);
+        var comboName = params.get("comboName");
+        var itemCount = params.get("itemCount");
+        var bannerFileName = params.get("bannerFileName");
+        var comboCount = params.get("comboCount");
+        var comboJson = params.get("comboJson");
+
+        document.getElementById("comboName").textContent = comboName || "(chua nhap)";
+        document.getElementById("itemCount").textContent = itemCount || "0";
+        document.getElementById("bannerFileName").textContent = bannerFileName || "Khong co file";
+        document.getElementById("comboCount").textContent = comboCount || "0";
+        document.getElementById("comboJson").textContent = comboJson || "{}";
+    })();
+</script>
+</body>
+</html>
